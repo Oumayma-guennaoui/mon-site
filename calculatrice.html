@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Calculatrice</title>
+<style>
+body{font-family:Arial;text-align:center;background:#f0f0f0}
+.calculatrice{background:white;width:300px;margin:50px auto;padding:20px;border-radius:15px}
+input{width:90%;padding:10px;font-size:20px;margin-bottom:10px;text-align:right}
+button{width:60px;height:50px;margin:5px;font-size:18px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="calculatrice">
+<h2>Calculatrice</h2>
+<input type="text" id="ecran" readonly>
+<br>
+<button onclick="ajouter('7')">7</button>
+<button onclick="ajouter('8')">8</button>
+<button onclick="ajouter('9')">9</button>
+<button onclick="ajouter('/')">/</button>
+<br>
+<button onclick="ajouter('4')">4</button>
+<button onclick="ajouter('5')">5</button>
+<button onclick="ajouter('6')">6</button>
+<button onclick="ajouter('*')">*</button>
+<br>
+<button onclick="ajouter('1')">1</button>
+<button onclick="ajouter('2')">2</button>
+<button onclick="ajouter('3')">3</button>
+<button onclick="ajouter('-')">-</button>
+<br>
+<button onclick="ajouter('0')">0</button>
+<button onclick="ajouter('%')">%</button>
+<button onclick="effacer()">C</button>
+<button onclick="ajouter('+')">+</button>
+<br>
+<button onclick="calculer()" style="width:260px;background:#4CAF50;color:white">= Calculer</button>
+</div>
+<script>
+function ajouter(v){document.getElementById('ecran').value+=v}
+function effacer(){document.getElementById('ecran').value=''}
+function calculer(){
+let e=document.getElementById('ecran');
+try{e.value=eval(e.value)}catch(err){e.value='Erreur'}
+}
+</script>
+<br><a href="index.html">Retour à l'accueil</a>
+</body>
+</html>
